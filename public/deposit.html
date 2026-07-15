@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deposit Brainrots — Flashino</title>
+<meta name="description" content="Deposit brainrots and trade them for SAB credits on Flashino.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css?v=20260715g">
+</head>
+<body data-page="deposit">
+
+<canvas id="starfield"></canvas>
+<div class="starfield-fade"></div>
+
+<header>
+  <nav class="wrap">
+    <a href="/" class="logo" aria-label="Flashino home">
+      <svg class="bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+      Flash<span class="ino">ino</span>
+    </a>
+    <div class="nav-links">
+      <a href="/#games">Games</a>
+      <a href="/#rewards">Rewards</a>
+      <a href="/#affiliates">Affiliates</a>
+    </div>
+    <div class="nav-cta">
+      <div class="wallet-wrap">
+        <button class="wallet-trigger" id="walletBtn" aria-expanded="false" aria-haspopup="true">
+          <span class="wallet-trigger-guest">Sign In</span>
+          <span class="wallet-trigger-user">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1.4 1.3-2.5 3-2.5s3 .9 3 2.2c0 2.8-6 1.3-6 4 0 1.4 1.3 2.3 3 2.3s3-1 3-2.3"/></svg>
+            <span id="walletAmount">0.00</span>
+            <svg class="wallet-chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </span>
+        </button>
+        <button class="btn btn-gold" id="walletBtnSecondary" aria-expanded="false" aria-haspopup="true" style="display:none;">Wallet</button>
+        <div class="wallet-dropdown" id="walletDropdown">
+          <div class="wallet-row">
+            <span class="wallet-row-label">
+              <span class="wallet-row-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1.4 1.3-2.5 3-2.5s3 .9 3 2.2c0 2.8-6 1.3-6 4 0 1.4 1.3 2.3 3 2.3s3-1 3-2.3"/></svg>
+              </span>
+              SAB
+            </span>
+            <span class="wallet-row-amount" id="wdSabAmount">0.00</span>
+          </div>
+          <button type="button" class="wallet-info-toggle" id="walletInfoToggle">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+            What is this?
+          </button>
+          <p class="wallet-info-text" id="walletInfoText">SAB is Flashino's money balance. It's used across every game here, and can be bought, or withdrawn as in-game items.</p>
+          <div class="wallet-fun-row">
+            <button type="button" class="wallet-fun-btn deposit" id="walletFunDeposit">Deposit</button>
+            <button type="button" class="wallet-fun-btn withdraw" id="walletFunWithdraw">Withdraw</button>
+          </div>
+        </div>
+      </div>
+      <a href="/marketplace.html" class="btn btn-marketplace hide-mobile">Marketplace</a>
+      <div class="profile-wrap">
+        <button class="profile-chip" id="profileToggle" aria-expanded="false" aria-haspopup="true">
+          <span class="profile-avatar" id="navAvatar">?</span>
+          <span class="profile-meta"><b id="navUsername">Guest</b><small>Profile</small></span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="profile-dropdown" id="profileDropdown">
+          <a href="#" id="dropdownAccountLine" style="pointer-events:none; color:var(--text-3); font-size:11.5px;">Not logged in</a>
+          <a href="#" id="linkRobloxLink" data-modal-open="roblox">Link Roblox account</a>
+          <a href="#" id="logoutLink">Log out</a>
+        </div>
+      </div>
+      <button class="menu-toggle" aria-label="Toggle menu" id="menuToggle">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main class="dp-main">
+  <div class="dp-wrap">
+    <div class="dp-head">
+      <h1 class="dp-title">Deposit Brainrots</h1>
+      <button type="button" class="btn btn-ghost dp-promo-btn" data-modal-open="promo">Redeem Promo Code</button>
+    </div>
+
+    <section class="dp-section">
+      <div class="dp-section-head">
+        <span class="dp-step-badge">1</span>
+        <h2>Join a Verified Bot</h2>
+      </div>
+      <div class="dp-bots dp-bots-single">
+        <div class="dp-bot-card">
+          <div class="dp-bot-avatar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+          </div>
+          <div class="dp-bot-info">
+            <span class="dp-bot-name">FLASHINO-ABC</span>
+            <span class="dp-bot-status">Online · Verified</span>
+            <span class="dp-bot-hint">Send a trade with your brainrot to deposit.</span>
+          </div>
+          <button type="button" class="btn btn-gold dp-bot-join" id="dpJoinBot">Join Bot</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="dp-section">
+      <div class="dp-section-head">
+        <span class="dp-step-badge">2</span>
+        <h2>Send Your Brainrots</h2>
+      </div>
+      <div class="dp-steps-grid">
+        <div class="dp-step-card">
+          <span class="dp-step-num">1</span>
+          <h3>Click Join Bot</h3>
+          <p>Join one of our verified bots in-game.</p>
+        </div>
+        <div class="dp-step-card">
+          <span class="dp-step-num">2</span>
+          <h3>Send a Trade</h3>
+          <p>Trade your brainrots to the bot.</p>
+        </div>
+        <div class="dp-step-card">
+          <span class="dp-step-num">3</span>
+          <h3>Accept the Trade</h3>
+          <p>Confirm the trade in Roblox.</p>
+        </div>
+        <div class="dp-step-card">
+          <span class="dp-step-num">4</span>
+          <h3>Get the Coins</h3>
+          <p>SAB credits are added to your balance.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="dp-section">
+      <div class="dp-calc-head">
+        <div class="dp-search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="dpSearch" placeholder="Search brainrots…" autocomplete="off" disabled>
+        </div>
+        <div class="dp-total">
+          <span class="dp-total-label">Total credit</span>
+          <span class="dp-total-val">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1.4 1.3-2.5 3-2.5s3 .9 3 2.2c0 2.8-6 1.3-6 4 0 1.4 1.3 2.3 3 2.3s3-1 3-2.3"/></svg>
+            <span id="dpTotalCredit">0.00</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="dp-section-subhead">
+        <h3>Popular Deposits</h3>
+      </div>
+      <div class="dp-grid" id="dpGrid">
+        <div class="dp-grid-empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <p>No brainrots listed yet</p>
+          <span>Check back soon for deposit rates.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="dp-section dp-log-section">
+      <div class="dp-log-head">
+        <h2 class="dp-log-title">
+          <span class="dp-log-live-dot"></span>
+          Deposit log
+        </h2>
+        <div class="dp-log-tabs">
+          <button type="button" class="dp-log-tab active" data-log-tab="live">Live</button>
+          <button type="button" class="dp-log-tab" data-log-tab="mine">Mine</button>
+        </div>
+      </div>
+      <div class="dp-log-table">
+        <div class="dp-log-cols">
+          <span>Time</span>
+          <span>User</span>
+          <span>Item</span>
+          <span>Bot</span>
+          <span>Credit</span>
+        </div>
+        <div class="dp-log-rows" id="dpLogList">
+          <div class="dp-log-empty">Loading deposit log…</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="item-card-template" id="dpItemTemplate" hidden aria-hidden="true">
+  <article class="mp-item dp-item" data-id="" data-name="" data-price="">
+    <div class="mp-item-visual">
+      <div class="mp-item-glow"></div>
+      <div class="mp-item-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v1h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4Z"/><circle cx="12" cy="14" r="2"/></svg>
+      </div>
+    </div>
+    <div class="mp-item-foot">
+      <span class="mp-item-name">Brainrot Name</span>
+      <span class="mp-item-price">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1.4 1.3-2.5 3-2.5s3 .9 3 2.2c0 2.8-6 1.3-6 4 0 1.4 1.3 2.3 3 2.3s3-1 3-2.3"/></svg>
+        <span class="mp-item-price-val">0.00</span>
+      </span>
+    </div>
+  </article>
+</div>
+
+<div class="modal-overlay" id="modal-auth">
+  <div class="modal modal-panel modal-auth" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-accent"></div>
+    <div class="modal-head">
+      <div class="modal-brand">
+        <span class="modal-badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></span>
+        <div>
+          <h3 id="authTitle">Create your account</h3>
+          <p>Real account with a SAB balance.</p>
+        </div>
+      </div>
+      <button class="modal-close" data-modal-close><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <form id="authForm">
+      <div class="field">
+        <label for="authUser">Username</label>
+        <input id="authUser" type="text" placeholder="3-20 characters" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" autocomplete="username">
+        <div id="authUserStatus" class="field-hint"></div>
+      </div>
+      <div class="field">
+        <label for="authPass">Password</label>
+        <input id="authPass" type="password" placeholder="At least 8 characters" required minlength="8" autocomplete="current-password">
+      </div>
+      <p class="modal-error" id="authError"></p>
+      <button type="submit" class="btn btn-primary" id="authSubmitBtn">Create account</button>
+      <p class="fine">Starting balance is 0.05 SAB. Daily login grants 0.03 SAB rakeback.</p>
+    </form>
+    <p class="switch">
+      <span id="authSwitchText">Already have an account?</span>
+      <a href="#" id="authSwitchLink">Log in</a>
+    </p>
+  </div>
+</div>
+
+<script src="/app.js?v=20260715g"></script>
+<script>mountDeposit();</script>
+</body>
+</html>
